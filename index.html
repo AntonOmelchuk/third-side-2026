@@ -16,7 +16,7 @@
 <dialog id=light><img id=full alt=""><button id=closeBtn></button></dialog>
 <script>
 const pics=["media/9222473dc4dc47c8.webp", "media/49c4f9410f462eb1.webp", "media/a2beec8e53dd5639.webp", "media/c53d13e489c52300.webp", "media/ffad9c26b6255b7e.webp", "media/a9bd3a8732fa1561.webp", "media/2bfe5978887b81bb.webp", "media/db20d5eff842c2c1.webp", "media/158d755fe0eaa0b6.webp", "media/9bfb6b575e71e091.webp", "media/ed14798adea0f65e.webp", "media/1d465516287bf51f.webp", "media/4b6adf8c91de545b.webp", "media/56bf04328fd1fe63.webp", "media/986b72212d86c485.webp", "media/baa168315bca65e1.webp", "media/f200201bf8b199af.webp", "media/4cdc29df7466fd52.webp", "media/b3b54122f0137906.webp", "media/baceb3d37427002d.webp", "media/7c633d1aec0cc49c.webp", "media/a46e2ba3cd77b864.webp", "media/10d577ff8da72ca2.webp", "media/5eda253631eca8e4.webp", "media/50f53d53ac48280a.webp", "media/315581ea7d397b47.webp", "media/cb41d80e1950aae9.webp", "media/b66c48ffd0d33eba.webp", "media/90497ce510c12c00.webp", "media/4fba819462630334.webp"];
-pics.push("media/87558228239959ea.webp","media/58e8c341c6644bea.webp","media/invisible-forge.webp","media/invisible-aden.webp","media/fair-fight.webp","media/pve.webp");
+pics.push("media/87558228239959ea.webp","media/58e8c341c6644bea.webp","media/invisible-forge.webp","media/invisible-aden.webp","media/fair-fight.webp","media/pve.webp","media/aden-return.webp");
 let ua=false,index=0,frame=0;
 const el=id=>document.getElementById(id),t=(en,uk)=>ua?uk:en;
 const raids=[['Frintezza',41,7],['Baium',89,11],['Valakas',114,13]];
@@ -36,7 +36,7 @@ function pages(){return [
 [t('Epic loot • 30 December','Епічний лут • 30 грудня'),t('<em>449</em> epic items','<em>449</em> епічних предметів'),''],
 [t('Vercel Analytics','Аналітика Vercel'),t('<em>37 countries.</em>','<em>37 країн.</em>'),t('Either we’re a very international alliance or someone really likes switching VPN servers.','Або ми дуже міжнародний альянс, або хтось дуже любить перемикати VPN.')],
 [t('The siege of Aden','Облога Адена'),t('One minute left.','Залишалася одна хвилина.'),t('That’s when we lost Aden, the most important castle on the server.','Саме тоді ми втратили Аден, головний замок сервера.'),null,'lost-aden'],
-[t('Aden • Iron Gates','Аден • Iron Gates'),t('Look who’s home.','Дивіться, хто вдома.'),t('We took Aden back. Today, those are our gates.','Ми повернули Аден. І сьогодні це наші ворота.'),[12]],
+[t('Aden • Iron Gates','Аден • Iron Gates'),t('Look who’s home.','Дивіться, хто вдома.'),t('We took Aden back. Today, those are our gates.','Ми повернули Аден. І сьогодні це наші ворота.'),[36,12]],
 [t('Tower of Insolence • 14F','Вежа Зухвалості • 14 поверх'),t('Anyone know how he got in?','А він як туди потрапив?'),t('Look through the opening on the left. Our whole alliance was still outside Baium’s room. One player was already in. We’re still waiting for an explanation.','Глянь у проріз ліворуч. Весь альянс ще чекав біля входу до Баюма. Один гравець уже був усередині. Досі чекаємо на пояснення.'),[0]],
 [t('Behind the scenes • 21 December','За лаштунками • 21 грудня'),t('Morning coffee, Sulla?','Ранкова кава, Sulla?'),t('It was 9:56 in the morning. Sulla had other plans. Thanks for keeping us organized, especially on the days when getting everyone in one place felt harder than the boss.','На годиннику 9:56 ранку. У Sulla свої плани. Дякуємо, що тримаєш нас купи, особливо коли зібрати всіх складніше, ніж убити боса.'),[3]],
 [t('Cursed weapons','Проклята зброя'),t('Zariche. Again.','Заріч. Знову.'),t('Apparently, Fantikas has Zariche 24/7.','Схоже, у Fantikas Заріч 24/7.'),[17,18]],
@@ -90,7 +90,7 @@ fs.onclick=async()=>{try{if(fsActive()){await (document.exitFullscreen||document
 document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);
 fsLabel();tryAutoplay();
 el('music').onclick=()=>{musicChosen=true;if(music.paused)startMusic();else music.pause()};
-el('next').onclick=()=>{if(!musicChosen&&index===0)startMusic();go((index+1)%pages().length)};el('prev').onclick=()=>go(index-1);el('lang').onclick=()=>{ua=!ua;render();musicLabel();fsLabel()};
+el('next').onclick=()=>{if(index===0){if(!fsActive()&&!fs.hidden){try{Promise.resolve((root.requestFullscreen||root.webkitRequestFullscreen).call(root)).catch(e=>console.warn('Fullscreen unavailable',e)).finally(fsLabel)}catch(e){console.warn('Fullscreen unavailable',e)}}if(!musicChosen)startMusic()}go((index+1)%pages().length)};el('prev').onclick=()=>go(index-1);el('lang').onclick=()=>{ua=!ua;render();musicLabel();fsLabel()};
 el('closeBtn').onclick=()=>el('light').close();el('full').onclick=()=>el('light').classList.toggle('zoom');
 document.onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.spy!==undefined){el('full').src=pics[+d.spy];el('closeBtn').textContent=t('Close ×','Закрити ×');el('light').showModal()}if(d?.step!==undefined)go(+d.step);if(d?.frame!==undefined){frame=+d.frame;render()}};
 document.onkeydown=e=>{if(e.target.tagName==='VIDEO'||el('light').open)return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)};
